@@ -34,7 +34,7 @@ function route(){
   updateMuallim(p === 'faith');
   updatePet(p === 'tasks');
 }
-addEventListener('hashchange', route);
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 
 /* ---------- Faith page companion ---------- */
 const MUALLIM_LINES = [
@@ -153,10 +153,9 @@ function updatePet(visible){
   petStop(); pet.on = visible;
   if(!visible) return;
   petSetX(Math.min(pet.x, petRange()));
-  const name = ($('#wName')?.textContent || '').trim();
   petLater(petBlinkLoop, 1500);
   petLater(() => {
-    petSay(name ? `Hi ${name}! I\u2019m Kito. Let\u2019s make today count.` : 'Hi! I\u2019m Kito. Let\u2019s make today count.');
+    petSay('Hi! I\u2019m Kito. Let\u2019s make today count.');
     petLater(() => { $('#petBubble').classList.remove('show'); petLater(petTalkLoop, 3200); }, 6200);
   }, 1300);
   petLater(petRoamLoop, 4500);
@@ -628,7 +627,7 @@ route(); render(); fetchMonth(sel);
   const w = $('#welcome'); if (!w) return;
   const hr = new Date().getHours();
   $('#wHi').textContent = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
-  $('#wName').innerHTML = [...'Abdelrahman'].map((c, i) => `<i style="--i:${i}">${c}</i>`).join('');
+  $('#wName').innerHTML = [...'Welcome'].map((c, i) => `<i style="--i:${i}">${c}</i>`).join('');
   const all = peek(iso(new Date())).tasks, left = all.filter(t => !t.done).length;
   $('#wSub').textContent = left ? `You have ${left} task${left > 1 ? 's' : ''} to finish today.` : all.length ? 'Everything is done for today.' : 'Your day is clear. Add your first task.';
   const onKey = e => { if (e.key === 'Enter' || e.key === 'Escape') close(); };
